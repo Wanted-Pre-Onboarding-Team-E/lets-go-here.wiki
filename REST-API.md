@@ -1,4 +1,4 @@
-# REST API 명세
+# API 목록
 |Title|Method|Path|Authorization|
 |---|:---:|---|:---:|
 |회원가입|`POST`|`/auth/sign-up`|X|
@@ -12,7 +12,47 @@
 
 <br>
 
-## 1. 사용자 회원가입
+# 개요
+- 로그인 성공 이후의 요청에는 Cookie 헤더로 JWT를 포함해서 요청합니다.
+
+## 응답 형식 
+### 성공
+- 데이터가 여러 개인 경우
+```json
+{
+  "message": "성공 메세지",
+  "data": [ {}, {} ]
+}
+```
+- 데이터가 한 개인 경우
+```json
+{
+  "message": "성공 메세지",
+  "data": {}
+}
+```
+- 데이터가 없을 경우
+```json
+{
+  "message": "성공 메세지"
+}
+```
+
+### 실패(예시)
+```json
+{
+  "message": "실패 메세지",
+  "error": "Conflict",
+  "statusCode": 409
+}
+```
+
+<br>
+---
+<br>
+
+# 사용자
+## 사용자 회원가입
 - 작성하기
 
 ### URL
@@ -50,7 +90,7 @@
 <br>
 
 
-## 2. 사용자 로그인
+## 사용자 로그인
 -  작성하기
 
 ### URL
@@ -79,7 +119,7 @@
 
 <br>
 
-## 3. 사용자 설정 업데이트
+## 사용자 설정 업데이트
 - 작성하기
 
 ### URL
@@ -114,7 +154,69 @@
 
 <br>
 
-## 4. 사용자 정보
+## 사용자 정보
+- 작성하기
+
+### URL
+```
+
+```
+
+### Request Body
+|Name|Type|Description|Required|
+|---|:---:|---|:---:|
+|작성하기|작성하기|작성하기|O|
+
+### Response Body
+|Name|Type|Description|Required|
+|---|:---:|---|:---:|
+|작성하기|작성하기|작성하기|O|
+
+### Success Response
+```
+
+```
+
+### Fail Response
+- 어떤 오류인지 작성하기
+```
+
+```
+
+# 시군구
+
+## 시군구 목록 조회
+- 작성하기
+
+### URL
+```
+
+```
+
+### Request Body
+|Name|Type|Description|Required|
+|---|:---:|---|:---:|
+|작성하기|작성하기|작성하기|O|
+
+### Response Body
+|Name|Type|Description|Required|
+|---|:---:|---|:---:|
+|작성하기|작성하기|작성하기|O|
+
+### Success Response
+```
+
+```
+
+### Fail Response
+- 어떤 오류인지 작성하기
+```
+
+```
+
+# 맛집
+
+## 맛집 목록 조회
 - 작성하기
 
 ### URL
@@ -149,77 +251,7 @@
 
 <br>
 
-## 5. 시군구 목록
-- 작성하기
-
-### URL
-```
-
-```
-
-### Request Body
-|Name|Type|Description|Required|
-|---|:---:|---|:---:|
-|작성하기|작성하기|작성하기|O|
-
-### Response Body
-|Name|Type|Description|Required|
-|---|:---:|---|:---:|
-|작성하기|작성하기|작성하기|O|
-
-### Success Response
-```
-
-```
-
-### Fail Response
-- 어떤 오류인지 작성하기
-```
-
-```
-
-<br>
-
----
-
-<br>
-
-## 6. 맛집 목록
-- 작성하기
-
-### URL
-```
-
-```
-
-### Request Body
-|Name|Type|Description|Required|
-|---|:---:|---|:---:|
-|작성하기|작성하기|작성하기|O|
-
-### Response Body
-|Name|Type|Description|Required|
-|---|:---:|---|:---:|
-|작성하기|작성하기|작성하기|O|
-
-### Success Response
-```
-
-```
-
-### Fail Response
-- 어떤 오류인지 작성하기
-```
-
-```
-
-<br>
-
----
-
-<br>
-
-## 7. 맛집 상세 조회
+## 맛집 상세 조회
 * 하나의 맛집에 대한 상세 정보를 전부 가져오고 맛집에 연결된 리뷰까지 불러온다.
 
 ### URL
@@ -281,7 +313,7 @@ Content-Type: application/json
 
 <br>
 
-## 8. 평가 생성
+## 평가 생성
 - `{id}`에 해당하는 맛집에 대한 평가가 생성된다.
 - 해당 맛집의 총평점이 함께 업데이트 된다.
 

@@ -1,15 +1,16 @@
 # API 목록
 
-| Title      | Method  | Path                       | Authorization |
-|------------|:-------:|----------------------------|:-------------:|
-| 회원가입       | `POST`  | `/auth/sign-up`            |       X       |
-| 로그인        | `POST`  | `/auth/sign-in`            |       X       |
-| 사용자 정보 수정  | `PATCH` | `/users`                   |       O       |
-| 사용자 위치 수정  | `PATCH` | `/users/location`          |       O       |
-| 시군구 목록 조회  |  `GET`  | `/cities`                  |       O       |
-| 맛집 목록 조회   |  `GET`  | `/restaurants`             |       O       |
-| 맛집 상세정보 조회 |  `GET`  | `/restaurants/{id}`        |       O       |
-| 맛집 평가 생성   | `POST`  | `/restaurants/{id}/review` |       O       |
+| Title           | Method  | Path                       | Authorization |
+|-----------------|:-------:|----------------------------|:-------------:|
+| 회원가입            | `POST`  | `/auth/sign-up`            |       X       |
+| 로그인             | `POST`  | `/auth/sign-in`            |       X       |
+| 사용자 점심 추천 여부 수정 | `PATCH` | `/users/recommendation`    |       O       |
+| 사용자 위치 수정       | `PATCH` | `/users/location`          |       O       |
+| 사용자 정보 조회       |  `GET`  | `/users/me`                |       O       |
+| 시군구 목록 조회       |  `GET`  | `/cities`                  |       X       |
+| 맛집 목록 조회        |  `GET`  | `/restaurants`             |       O       |
+| 맛집 상세정보 조회      |  `GET`  | `/restaurants/{id}`        |       O       |
+| 맛집 평가 생성        | `POST`  | `/restaurants/{id}/review` |       O       |
 
 <br>
 
@@ -223,6 +224,7 @@ Content-Type: application/json
 
 ```
 PATCH /users/recommendation
+Cookie: accessToken={JWT_TOKEN}
 ```
 
 ### Request Body
@@ -235,7 +237,6 @@ PATCH /users/recommendation
 
 ```
 HTTP/1.1 200 OK
-Set-Cookie: accessToken={JWT_TOKEN}
 Content-Type: application/json
 {
   "message": "회원정보 갱신 성공",
@@ -282,6 +283,7 @@ Content-Type: application/json
 
 ```
 PATCH /users/location
+Cookie: accessToken={JWT_TOKEN}
 ```
 
 ### Request Body
@@ -295,7 +297,6 @@ PATCH /users/location
 
 ```
 HTTP/1.1 200 OK
-Set-Cookie: accessToken={JWT_TOKEN}
 Content-Type: application/json
 {
   "message": "사용자 정보 갱신 성공",
@@ -343,6 +344,7 @@ Content-Type: application/json
 
 ```
 PATCH /users/me
+Cookie: accessToken={JWT_TOKEN}
 ```
 
 ### Request Body
@@ -355,7 +357,6 @@ PATCH /users/me
 
 ```
 HTTP/1.1 200 OK
-Set-Cookie: accessToken={JWT_TOKEN}
 Content-Type: application/json
 {
   "message": "사용자 정보 조회 성공",
@@ -371,7 +372,7 @@ Content-Type: application/json
 
 ### Fail Response
 
-- 존재하지 않는 `${id}`일 경우
+- 존재하지 않는 `{id}`일 경우
 
 ```
 HTTP/1.1 401 Unauthorized
@@ -446,6 +447,7 @@ Content-Type: application/json
 
 ```
 GET /restaurants
+Cookie: accessToken={JWT_TOKEN}
 ```
 
 ### Request Query

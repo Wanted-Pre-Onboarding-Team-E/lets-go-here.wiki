@@ -87,7 +87,6 @@ POST /auth/sign-up
 ```
 HTTP/1.1 201 Created
 Content-Type: application/json
-
 {
   "message": "회원가입 성공",
   "data": "test11"
@@ -98,7 +97,9 @@ Content-Type: application/json
 
 - 이미 존재하는 `username`일 경우
 
-```json
+```
+HTTP/1.1 409 Conflict
+Content-Type: application/json
 {
   "message": "이미 존재하는 계정입니다.",
   "error": "Conflict",
@@ -108,7 +109,9 @@ Content-Type: application/json
 
 - 비밀번호가 10자 미만일 경우
 
-```json
+```
+HTTP/1.1 400 Bad Request
+Content-Type: application/json
 {
   "message": [
     "비밀번호는 10자 이상이여야 합니다."
@@ -120,7 +123,9 @@ Content-Type: application/json
 
 - 비밀번호를 숫자, 문자, 특수문자 중 2가지 미만을 사용했을 경우
 
-```json
+```
+HTTP/1.1 400 Bad Request
+Content-Type: application/json
 {
   "message": "비밀번호는 숫자, 문자, 특수문자 중 2가지 이상을 포함해야 합니다.",
   "error": "Bad Request",
@@ -130,7 +135,9 @@ Content-Type: application/json
 
 - 비밀번호에 3회 이상 연속되는 문자 사용하는 경우
 
-```json
+```
+HTTP/1.1 400 Bad Request
+Content-Type: application/json
 {
   "message": "비밀번호는 3회 이상 연속되는 문자 사용은 불가능합니다.",
   "error": "Bad Request",
@@ -140,7 +147,9 @@ Content-Type: application/json
 
 - 비밀번호와 비밀번호 확인이 일치하지 않을 경우
 
-```json
+```
+HTTP/1.1 409 Conflict
+Content-Type: application/json
 {
   "message": "비밀번호와 비밀번호 확인이 일치하지 않습니다.",
   "error": "Conflict",

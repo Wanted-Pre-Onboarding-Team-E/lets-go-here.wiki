@@ -300,6 +300,20 @@ Content-Type: application/json
 
 ### Fail Response
 
+- 현재 위치를 찾을 수 없는 경우
+
+```
+HTTP/1.1 400 Bad Request
+Content-Type: application/json
+{
+  "message": [
+    "현재 좌표를 찾을 수 없습니다."
+  ],
+  "error": "Bad Request",
+  "statusCode": 400
+}
+```
+
 - 업데이트에 실패할 경우
 
 ```

@@ -7,7 +7,7 @@
 | 사용자 점심 추천 여부 수정 | `PATCH` | `/users/recommendation`    |       O       |
 | 사용자 위치 수정       | `PATCH` | `/users/location`          |       O       |
 | 사용자 정보 조회       |  `GET`  | `/users/me`                |       O       |
-| 시군구 목록 조회       |  `GET`  | `/cities`                  |       X       |
+| 시군구 목록 조회       |  `GET`  | `/cities`                  |       O       |
 | 맛집 목록 조회        |  `GET`  | `/restaurants`             |       O       |
 | 맛집 상세정보 조회      |  `GET`  | `/restaurants/{id}`        |       O       |
 | 맛집 평가 생성        | `POST`  | `/restaurants/{id}/review` |       O       |
@@ -394,6 +394,7 @@ Content-Type: application/json
 
 ```
 GET /cities
+Cookie: accessToken={JWT_TOKEN}
 ```
 
 ### Success Response

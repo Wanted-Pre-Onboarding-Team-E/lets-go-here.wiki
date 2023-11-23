@@ -9,8 +9,8 @@
 | 사용자 정보 조회       |  `GET`  | `/users/me`                |       O       |
 | 시군구 목록 조회       |  `GET`  | `/cities`                  |       X       |
 | 맛집 목록 조회        |  `GET`  | `/restaurants`             |       O       |
-| 맛집 상세정보 조회      |  `GET`  | `/restaurants/{id}`        |       O       |
-| 맛집 평가 생성        | `POST`  | `/restaurants/{id}/review` |       O       |
+| 맛집 상세정보 조회      |  `GET`  | `/restaurants/:id`        |       O       |
+| 맛집 평가 생성        | `POST`  | `/restaurants/:id/review` |       O       |
 
 <br>
 
@@ -372,7 +372,7 @@ Content-Type: application/json
 
 ### Fail Response
 
-- 존재하지 않는 `{id}`일 경우
+- 존재하지 않는 `id`일 경우
 
 ```
 HTTP/1.1 401 Unauthorized
@@ -509,7 +509,7 @@ Content-Type: application/json
 ### URL
 
 ```
-GET /restaurants/{id}
+GET /restaurants/:id
 Cookie: accessToken={JWT_TOKEN}
 ```
 
@@ -549,7 +549,7 @@ Content-Type: application/json
 
 ### Fail Response
 
-- 해당 `{id}`의 맛집이 존재하지 않음
+- 해당 `id`의 맛집이 존재하지 않음
 
 ```
 HTTP/1.1 404 Not Found
@@ -563,13 +563,13 @@ Content-Type: application/json
 
 ## 평가 생성
 
-- `{id}`에 해당하는 맛집에 대한 평가가 생성된다.
+- `id`에 해당하는 맛집에 대한 평가가 생성된다.
 - 해당 맛집의 총평점이 함께 업데이트 된다.
 
 ### URL
 
 ```
-POST /restaurants/{id}/review
+POST /restaurants/:id/review
 Cookie: accessToken={JWT_TOKEN}
 ```
 

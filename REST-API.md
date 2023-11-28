@@ -2,8 +2,8 @@
 
 | Title           | Method  | Path                       | Authorization |
 |-----------------|:-------:|----------------------------|:-------------:|
-| 회원가입            | `POST`  | `/auth/sign-up`            |       X       |
-| 로그인             | `POST`  | `/auth/sign-in`            |       X       |
+| 회원가입            | `POST`  | `/auth/register`            |       X       |
+| 로그인             | `POST`  | `/auth/login`            |       X       |
 | 사용자 점심 추천 여부 수정 | `PATCH` | `/users/recommendation`    |       O       |
 | 사용자 위치 수정       | `PATCH` | `/users/location`          |       O       |
 | 사용자 정보 조회       |  `GET`  | `/users/me`                |       O       |
@@ -72,7 +72,7 @@
 ### URL
 
 ```
-POST /auth/sign-up
+POST /auth/register
 ```
 
 ### Request Body
@@ -165,7 +165,7 @@ Content-Type: application/json
 ### URL
 
 ```
-POST /auth/sign-in
+POST /auth/login
 ```
 
 ### Request Body
